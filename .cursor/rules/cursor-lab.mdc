@@ -1,0 +1,10 @@
+---
+description: Conventions for the Cursor Lab workshop app
+globs: cursor-lab/**
+alwaysApply: false
+---
+
+- `cursor-lab/` is a learning app, not a cluster workload. Do not edit Helm charts as part of lab work.
+- Keep changes scoped to `cursor-lab/` plus `.cursor/` config the user asked for.
+- Feature catalog entries belong in `cursor-lab/src/data/features.ts` and must include `how`, `exercise`, and `docs`.
+- Do not silently fix `cursor-lab/src/lib/stats.ts`. That file is the Debug Mode exercise.

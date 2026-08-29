@@ -1,1 +1,5 @@
 .vscode
+node_modules
+cursor-lab/dist
+cursor-lab/.hook-audit.log
+
