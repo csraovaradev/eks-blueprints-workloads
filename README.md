@@ -115,6 +115,10 @@ teams
 
 ```
 
+## Cursor Lab
+
+`cursor-lab/` is a local Vite + React workshop for learning Cursor (Agent, Ask, Plan, Debug, rules, skills, hooks). It is not deployed to the EKS clusters. See [cursor-lab/README.md](cursor-lab/README.md).
+
 ## Security
 
 See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more information.

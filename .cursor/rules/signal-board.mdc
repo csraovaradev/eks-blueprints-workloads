@@ -1,0 +1,12 @@
+---
+description: Signal Board data and UI conventions
+globs: cursor-lab/src/pages/SignalBoard.tsx,cursor-lab/src/lib/**/*.ts,cursor-lab/src/types.ts,cursor-lab/src/data/seed.ts
+alwaysApply: false
+---
+
+- `Signal` is the only persisted board entity. Required fields: id, title, detail, severity, status, tags, dueAt (YYYY-MM-DD), createdAt (ISO).
+- Use named exports for helpers. Do not default-export library modules.
+- New signals created from the UI default `tags` to `["manual"]` and `dueAt` to today in the local timezone via `toLocalYmd`.
+- If you add a `source` field, default UI-created signals to `"manual"` and treat missing source on old localStorage rows as `"manual"`.
+- Persist through `loadSignals` / `saveSignals`. Do not introduce a backend.
+- Overdue math belongs only in `stats.ts`. Do not duplicate a second definition unless you are fixing the Debug exercise.
