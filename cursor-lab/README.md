@@ -46,6 +46,18 @@ npm run build
 | `.cursor/hooks.json` | Sample `afterFileEdit` hook |
 | `cursor-lab/mcp.example.json` | Example MCP snippet (not enabled) |
 
+## Deploy on AWS
+
+This environment cannot reach your AWS account. From a machine with AWS CLI credentials:
+
+```bash
+cd cursor-lab
+export AWS_REGION=us-east-1
+./deploy/aws/deploy-s3.sh
+```
+
+That creates S3 + CloudFront and prints a public HTTPS URL. EC2 and EKS options are in [deploy/README.md](deploy/README.md).
+
 ## Teaching bug
 
 `src/lib/stats.ts` treats **due today** as overdue (`new Date("YYYY-MM-DD")` is UTC midnight, compared with `<= now`). The Debug Mode exercise and `src/lib/stats.test.ts` document the intended behavior.

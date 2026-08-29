@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cursor-lab
+  labels:
+    app: cursor-lab
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: cursor-lab
+  template:
+    metadata:
+      labels:
+        app: cursor-lab
+    spec:
+      containers:
+        - name: cursor-lab
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
